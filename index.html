@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tilt-to-Answer Classroom Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game__header">
+        <h1>🎓 Tilt-to-Answer</h1>
+        <p class="subtitle">
+          Tilt your head <strong>LEFT</strong> for Option A and <strong>RIGHT</strong> for Option B.
+        </p>
+      </header>
+
+      <section class="camera">
+        <div class="camera__frame">
+          <video id="webcam" autoplay playsinline></video>
+          <div class="camera__label" id="cameraStatus">Camera off</div>
+        </div>
+        <button id="startButton" class="button">Start Camera</button>
+        <p class="privacy-note">✅ No photos or videos are saved. Everything stays on this device.</p>
+      </section>
+
+      <section id="gamePanel" class="panel is-hidden" aria-live="polite">
+        <div class="question">
+          <div class="question__prompt" id="prompt">Prompt goes here</div>
+        </div>
+
+        <div class="options">
+          <div class="option option--left" id="optionLeft">
+            <span class="option__label">Option A</span>
+            <span class="option__value" id="optionAText">A</span>
+          </div>
+          <div class="option option--right" id="optionRight">
+            <span class="option__label">Option B</span>
+            <span class="option__value" id="optionBText">B</span>
+          </div>
+        </div>
+
+        <div class="feedback">
+          <div id="feedbackText" class="feedback__text"></div>
+          <div id="explanationText" class="feedback__explanation"></div>
+        </div>
+
+        <div class="status">
+          <span id="tiltStatus" class="status__tilt">Tilt: waiting…</span>
+          <span id="questionCount" class="status__count">Question 1 of 1</span>
+        </div>
+      </section>
+
+      <section class="help">
+        <h2>How it works</h2>
+        <ol>
+          <li>Click <strong>Start Camera</strong> and allow permission.</li>
+          <li>Look at the screen and tilt your head slightly left or right.</li>
+          <li>The game chooses Option A (left) or Option B (right).</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
